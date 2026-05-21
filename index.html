@@ -9,7 +9,7 @@
 
 <body>
 
-    <h1>Calculator and Timer Counter</h1>
+    <h1>Calculator and Countdown Timer</h1>
 
     <hr>
 
@@ -57,60 +57,136 @@
 
     <hr>
 
-<h2 id="timer">00 : 00 : 00</h2>
+    <!-- Timer Section -->
 
-<button onclick="startTimer()">Start</button>
-<button onclick="stopTimer()">Stop</button>
-<button onclick="resetTimer()">Reset</button>
+    <section>
 
-<script>
+        <h2>Countdown Timer</h2>
 
-let hour = 0;
-let minute = 0;
-let second = 0;
+        <!-- Clickable Time Input -->
 
-let timer = null;
+        <input type="number" id="hours" value="0" min="0" max="99"> :
+        <input type="number" id="minutes" value="0" min="0" max="59"> :
+        <input type="number" id="seconds" value="0" min="0" max="59">
 
-function startTimer() {
+        <br><br>
 
-    timer = setInterval(function () {
+        <h2 id="timer">00 : 00 : 00</h2>
 
-        second++;
+        <button onclick="startTimer()">Start</button>
+        <button onclick="stopTimer()">Stop</button>
+        <button onclick="resetTimer()">Reset</button>
 
-        if (second == 60) {
-            second = 0;
-            minute++;
+    </section>
+
+    <!-- JavaScript -->
+
+    <script>
+
+        /* =========================
+           Calculator
+        ========================= */
+
+        function addValue(value) {
+
+            document.getElementById("display").value += value;
+
         }
 
-        if (minute == 60) {
-            minute = 0;
-            hour++;
+        function calculate() {
+
+            let result =
+                eval(document.getElementById("display").value);
+
+            document.getElementById("display").value = result;
+
         }
 
-        let h = hour < 10 ? "0" + hour : hour;
-        let m = minute < 10 ? "0" + minute : minute;
-        let s = second < 10 ? "0" + second : second;
+        function clearDisplay() {
 
-        document.getElementById("timer").innerHTML =
-            h + " : " + m + " : " + s;
+            document.getElementById("display").value = "";
 
-    }, 1000);
-}
+        }
 
-function stopTimer() {
-    clearInterval(timer);
-}
 
-function resetTimer() {
+        /* =========================
+           Countdown Timer
+        ========================= */
 
-    clearInterval(timer);
+        let timer;
+        let totalSeconds;
 
-    hour = 0;
-    minute = 0;
-    second = 0;
+        function startTimer() {
 
-    document.getElementById("timer").innerHTML =
-        "00 : 00 : 00";
-}
+            let hours =
+                parseInt(document.getElementById("hours").value);
 
-</script>
+            let minutes =
+                parseInt(document.getElementById("minutes").value);
+
+            let seconds =
+                parseInt(document.getElementById("seconds").value);
+
+            totalSeconds =
+                (hours * 3600) + (minutes * 60) + seconds;
+
+            timer = setInterval(function () {
+
+                if (totalSeconds <= 0) {
+
+                    clearInterval(timer);
+
+                    alert("Time is up!");
+
+                }
+
+                else {
+
+                    totalSeconds--;
+
+                    let h =
+                        Math.floor(totalSeconds / 3600);
+
+                    let m =
+                        Math.floor((totalSeconds % 3600) / 60);
+
+                    let s =
+                        totalSeconds % 60;
+
+                    h = h < 10 ? "0" + h : h;
+                    m = m < 10 ? "0" + m : m;
+                    s = s < 10 ? "0" + s : s;
+
+                    document.getElementById("timer").innerHTML =
+                        h + " : " + m + " : " + s;
+
+                }
+
+            }, 1000);
+
+        }
+
+        function stopTimer() {
+
+            clearInterval(timer);
+
+        }
+
+        function resetTimer() {
+
+            clearInterval(timer);
+
+            document.getElementById("hours").value = 0;
+            document.getElementById("minutes").value = 0;
+            document.getElementById("seconds").value = 0;
+
+            document.getElementById("timer").innerHTML =
+                "00 : 00 : 00";
+
+        }
+
+    </script>
+
+</body>
+
+</html>
