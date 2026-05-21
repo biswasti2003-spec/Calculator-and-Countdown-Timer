@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator and Timer</title>
+</head>
+
+<body>
+
+    <h1>Calculator and Timer Counter</h1>
+
+    <hr>
+
+    <!-- Calculator Section -->
+
+    <section>
+
+        <h2>Calculator</h2>
+
+        <input type="text" id="display" readonly>
+
+        <br><br>
+
+        <button onclick="addValue('7')">7</button>
+        <button onclick="addValue('8')">8</button>
+        <button onclick="addValue('9')">9</button>
+        <button onclick="addValue('/')">/</button>
+
+        <br><br>
+
+        <button onclick="addValue('4')">4</button>
+        <button onclick="addValue('5')">5</button>
+        <button onclick="addValue('6')">6</button>
+        <button onclick="addValue('*')">*</button>
+
+        <br><br>
+
+        <button onclick="addValue('1')">1</button>
+        <button onclick="addValue('2')">2</button>
+        <button onclick="addValue('3')">3</button>
+        <button onclick="addValue('-')">-</button>
+
+        <br><br>
+
+        <button onclick="addValue('0')">0</button>
+        <button onclick="addValue('.')">.</button>
+        <button onclick="calculate()">=</button>
+        <button onclick="addValue('+')">+</button>
+
+        <br><br>
+
+        <button onclick="clearDisplay()">Clear</button>
+
+    </section>
+
+    <hr>
+
+<h2 id="timer">00 : 00 : 00</h2>
+
+<button onclick="startTimer()">Start</button>
+<button onclick="stopTimer()">Stop</button>
+<button onclick="resetTimer()">Reset</button>
+
+<script>
+
+let hour = 0;
+let minute = 0;
+let second = 0;
+
+let timer = null;
+
+function startTimer() {
+
+    timer = setInterval(function () {
+
+        second++;
+
+        if (second == 60) {
+            second = 0;
+            minute++;
+        }
+
+        if (minute == 60) {
+            minute = 0;
+            hour++;
+        }
+
+        let h = hour < 10 ? "0" + hour : hour;
+        let m = minute < 10 ? "0" + minute : minute;
+        let s = second < 10 ? "0" + second : second;
+
+        document.getElementById("timer").innerHTML =
+            h + " : " + m + " : " + s;
+
+    }, 1000);
+}
+
+function stopTimer() {
+    clearInterval(timer);
+}
+
+function resetTimer() {
+
+    clearInterval(timer);
+
+    hour = 0;
+    minute = 0;
+    second = 0;
+
+    document.getElementById("timer").innerHTML =
+        "00 : 00 : 00";
+}
+
+</script>
