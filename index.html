@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,19 +7,11 @@
 </head>
 
 <body>
-
     <h1>Calculator and Countdown Timer</h1>
-
     <hr>
-
-    <!-- Calculator Section -->
-
     <section>
-
         <h2>Calculator</h2>
-
         <input type="text" id="display" readonly>
-
         <br><br>
 
         <button onclick="addValue('7')">7</button>
@@ -50,20 +41,12 @@
         <button onclick="addValue('+')">+</button>
 
         <br><br>
-
         <button onclick="clearDisplay()">Clear</button>
 
     </section>
-
     <hr>
-
-    <!-- Timer Section -->
-
     <section>
-
         <h2>Countdown Timer</h2>
-
-        <!-- Clickable Time Input -->
 
         <input type="number" id="hours" value="0" min="0" max="99"> :
         <input type="number" id="minutes" value="0" min="0" max="59"> :
@@ -78,14 +61,8 @@
         <button onclick="resetTimer()">Reset</button>
 
     </section>
-
-    <!-- JavaScript -->
-
+    
     <script>
-
-        /* =========================
-           Calculator
-        ========================= */
 
         function addValue(value) {
 
@@ -107,11 +84,6 @@
             document.getElementById("display").value = "";
 
         }
-
-
-        /* =========================
-           Countdown Timer
-        ========================= */
 
         let timer;
         let totalSeconds;
